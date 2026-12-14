@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.frame{width:1280px;height:640px;padding:64px 72px;display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+h1{font:800 62px/1.02 Inter;letter-spacing:-.035em;margin:22px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--haiku),var(--opus));-webkit-background-clip:text;color:transparent}
+p.sub{font:400 21px/1.45 Inter;color:var(--text-secondary);max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.stat{padding:34px 36px 28px;position:relative}
+.stat .big{font:700 88px/1 'JetBrains Mono';letter-spacing:-.04em;margin:14px 0 10px}
+.stat .lbl{font:500 18px/1.4 Inter;color:var(--text-primary)}
+.stat .note{font:400 14px/1.5 Inter;color:var(--text-secondary);margin-top:14px}
+.bars{margin-top:22px;display:grid;gap:9px}
+.bar{height:13px;border-radius:4px}
+.row{display:flex;justify-content:space-between;font:500 13px 'JetBrains Mono';color:var(--text-secondary);margin-bottom:4px}
+.row b{color:var(--text-primary);font-weight:500}
+.badge{position:absolute;top:22px;right:22px;font:600 12px 'JetBrains Mono';color:#0b0c0e;background:var(--haiku);padding:5px 9px;border-radius:6px}
+</style></head><body><div class="frame">
+<div>
+  <div class="eyebrow">planar-track · KLT + homography</div>
+  <h1>Pin text to<br>the floor.<br><em>@@ALL@@ px</em> off.</h1>
+  <p class="sub">A floor-plane tracker with every stage switchable, measured against exact ground truth on synthetic footage.</p>
+  <div class="chips">
+    <span class="chip"><span class="dot" style="background:var(--text-secondary)"></span>KLT</span>
+    <span class="chip"><span class="dot" style="background:var(--fable)"></span>subpixel</span>
+    <span class="chip"><span class="dot" style="background:var(--opus)"></span>MAGSAC</span>
+    <span class="chip"><span class="dot" style="background:var(--haiku)"></span>redetect</span>
+  </div>
+</div>
+<div class="card stat">
+  <span class="badge">MEASURED</span>
+  <div class="eyebrow">@@SEEDS@@ clips · @@FRAMES@@ frames each · 960x540</div>
+  <div class="big">@@PCT@@</div>
+  <div class="lbl">lower mean corner error than KLT alone</div>
+  <div class="bars">
+    <div><div class="row"><span>KLT only</span><b>@@KLT@@ px</b></div><div class="bar" style="background:var(--text-secondary);width:100%"></div></div>
+    <div><div class="row"><span>all switches on</span><b>@@ALL@@ px</b></div><div class="bar" style="background:var(--haiku);width:@@W@@%"></div></div>
+  </div>
+  <div class="note">Synthetic clips: noise, shake blur, an occluder, a light drop. Reproduce: <span class="mono" style="color:var(--text-primary)">python analysis/run_ablation.py</span></div>
+</div>
+</div></body></html>
