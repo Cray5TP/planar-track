@@ -25,6 +25,12 @@
 
 <p align="center"><img src="assets/demo.gif" alt="Text pinned on a synthetic floor while the camera shakes, an object occludes it and the light drops; the green outline is ground truth" width="60%"></p>
 
+## Before → After
+
+<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+
+Left: a text pasted once at its frame-0 position on the synthetic floor, frame 382. Right: the same frame with the text warped by the homography `planar_track` estimated (0.67 px corner error). Made with `python analysis/before_after.py`.
+
 ## 🤔 Why
 
 To put a title, a logo or a CG object on a floor in a shot, you need one homography per frame. A plain KLT tracker works until the camera shakes and the frame blurs, then it slips and never comes back. This repo is a small tracker (about 80 lines) that survives that, and it comes with a synthetic benchmark so you can see what each stage buys you instead of trusting a README.
