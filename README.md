@@ -25,6 +25,31 @@
 
 <p align="center"><img src="assets/demo.gif" alt="Text pinned on a synthetic floor while the camera shakes, an object occludes it and the light drops; the green outline is ground truth" width="60%"></p>
 
+## 🙋 New here?
+
+Say you want to stick a title or logo onto the floor in a video so that it looks painted there, even while the camera moves. For that, the computer must work out, in every frame, exactly where the floor has moved to. This is called planar tracking. `planar-track` does it with a short script, and a simple tracker usually fails when the camera shakes and the picture blurs. This one keeps up. It is for video editors, VFX hobbyists and students of computer vision. The headline "0.74 px off" means that the four corners of the pinned rectangle are, on average, less than one dot (pixel) away from where they truly should be. A plain tracker is 1.75 dots off. Lower is better, and below 1 px is hard to see by eye.
+
+### 📖 Words used here
+
+- **Planar tracking / pin**: following a flat surface (here a floor) through a video and attaching text or a picture to it so it moves along with the surface.
+- **Homography**: a 3x3 grid of numbers that describes how a flat surface looks from the camera: its shift, turn, zoom and perspective. One homography per frame is all you need to pin something to a floor.
+- **Pixel (px) / sub-pixel**: a pixel is one dot of the picture; sub-pixel means measuring in fractions of a dot.
+- **Corner error**: how far the four corners of the pinned rectangle are from their true positions. It is the score used here.
+- **KLT (Lucas-Kanade)**: a classic method that follows small bright or dark spots from one frame to the next.
+- **Forward-backward check**: follow a point forward and then backward; if it does not return to where it started, it was tracked badly and is dropped.
+- **RANSAC / MAGSAC / USAC**: methods that fit a model to many points while ignoring the wrong ones (outliers). MAGSAC is a newer, more careful version.
+- **Inlier / outlier**: a point that agrees with the model, and a point that does not (for example one that slipped).
+- **Re-detection / re-seed**: finding fresh points to follow regularly so the tracker does not run out of them.
+- **Ablation / leave-one-out**: a test in which each switch is turned on or off to see what each one really contributes.
+- **Drift**: a small error that grows slowly over time, like a clock that runs a bit fast.
+- **Synthetic footage / ground truth**: video made by code with a camera path that is known exactly, so the right answer is known and the error can be measured.
+- **Sensor noise / motion blur / occluder**: grain in the picture, smear from a moving camera, and an object that passes in front of the floor.
+- **95th percentile / worst frame / standard deviation**: the error value that 95% of frames stay below; the single worst frame; how widely results spread between clips.
+- **fps**: frames per second, the tracking speed.
+- **BGRA / warpPerspective**: a picture format with transparency; the OpenCV function that bends the overlay to fit the floor.
+- **OpenCV / NumPy / CPU**: free Python tools for pictures and numbers; the normal processor, no graphics card needed.
+- **pip / pytest**: Python's installer and its automatic test runner.
+
 ## Before → After
 
 <p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
@@ -93,6 +118,8 @@ What the numbers say, without spin:
 - **MAGSAC and re-detection only work together.** Added one at a time, MAGSAC made the mean worse (2.21 px, driven by one clip where it diverged to 11.9 px; the other nine average 1.14 px); with re-detection on top it is the best chain. Taking either out of the full tracker at least doubles the error.
 - **Sub-pixel refinement did not help on this footage.** The full tracker without it is slightly better (0.65 vs 0.74 px, 10 of 10 clips better than KLT only). The switch also tightens the forward-backward check to 0.7 px, which throws away more points under noise sigma 4. It stays on by default only because it is cheap; try turning it off on your footage.
 - **Spread is large.** The standard deviation across clips is 0.32 px for all-on and 0.89 px for KLT only, so a single clip can fool you. 10 clips is enough to rank the full tracker against KLT only, not to rank the middle steps.
+
+**How to read the numbers.** Mean error in px: lower is better. Under 1 px means the pinned text looks glued to the floor; 2 px or more starts to look like it floats or slides. The 95th percentile and the worst frame show the bad moments rather than the average, so they matter if one bad second would ruin a shot. Drift per 100 frames: should be near 0 (0.01 px here); a positive value means the text slowly creeps away. "Better than KLT only: 9 of 10" means that in 9 of the 10 test clips the full tracker beat the plain one; 10 of 10 would be perfect. Speed: for real-time playback you need at least your video's frame rate (25 to 60 fps); 39 fps at Full HD is enough for most. The note that the table does not rank the middle rows reliably is important: only the first and last rows should be compared with confidence.
 
 Measured on one PC: AMD Ryzen (Family 25 Model 97, 32 threads), Python 3.12.8, OpenCV 5.1.0, NumPy 2.4.6, Windows, 2026-12-14. Speed is tracking only (frames already in memory). OpenCV uses all threads, so a laptop will be slower.
 
