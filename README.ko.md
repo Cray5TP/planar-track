@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.png" alt="바닥에 글자를 붙여요. 0.74 px 오차, 실측." width="100%"></p>
+<p align="center"><img src="assets/hero.ko.png" alt="바닥에 글자를 붙여요. 0.74 px 오차, 실측." width="100%"></p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-191919?style=flat-square" alt="MIT"></a>
@@ -21,13 +21,13 @@
 
 <p align="center"><a href="README.md#-install">🚀 설치</a> · <a href="#-결과">📊 결과</a> · <a href="#%EF%B8%8F-동작-방식">⚙️ 동작 방식</a> · <a href="#%EF%B8%8F-한계">⚠️ 한계</a> · <a href="README.md">🇬🇧 English</a></p>
 
-<p align="center"><img src="assets/ablation.png" alt="스위치별 실험: KLT만, 서브픽셀 추가, MAGSAC 추가, 재검출 추가의 프레임별 오차와 평균 오차" width="100%"></p>
+<p align="center"><img src="assets/ablation.ko.png" alt="스위치별 실험: KLT만, 서브픽셀 추가, MAGSAC 추가, 재검출 추가의 프레임별 오차와 평균 오차" width="100%"></p>
 
 <p align="center"><img src="assets/demo.gif" alt="카메라가 흔들리고 물체가 가리고 조명이 어두워지는 합성 바닥 영상에 글자를 붙인 모습. 초록 테두리가 정답이에요" width="60%"></p>
 
 ## 전후 비교
 
-<p align="center"><img src="assets/before-after.png" alt="Before and after" width="100%"></p>
+<p align="center"><img src="assets/before-after.ko.png" alt="적용 전과 후 비교" width="100%"></p>
 
 왼쪽은 합성 바닥의 382번째 프레임에, 글자를 0번 프레임 위치에 한 번만 붙인 모습이에요. 오른쪽은 같은 프레임에 `planar_track`이 추정한 호모그래피로 글자를 맞춘 모습이고 모서리 오차는 0.67px예요. `python analysis/before_after.py`로 만들었어요.
 
@@ -80,11 +80,11 @@ out = pin(frames[t], text_overlay("HELLO"), rect, Hs[t])
 | 전부 켬, 재검출만 끔 | 2.21 | 4.09 | 5.67 | 10개 중 6개 |
 
 <table><tr>
-<td width="50%"><img src="assets/leave-one-out.png" alt="그림 2 하나씩 빼기"><br><sub><b>그림 2</b> 전부 켠 추적기에서 스위치를 하나씩 뺀 결과예요. MAGSAC이나 재검출을 빼면 오차가 두 배 이상이에요.</sub></td>
-<td width="50%"><img src="assets/drift.png" alt="그림 3 흔들림 뒤 밀림"><br><sub><b>그림 3</b> 흔들림 뒤(170~399프레임) 밀림: 전부 켜면 100프레임당 +0.01 px, KLT만 쓰면 +0.40 px예요.</sub></td>
+<td width="50%"><img src="assets/leave-one-out.ko.png" alt="그림 2 하나씩 빼기"><br><sub><b>그림 2</b> 전부 켠 추적기에서 스위치를 하나씩 뺀 결과예요. MAGSAC이나 재검출을 빼면 오차가 두 배 이상이에요.</sub></td>
+<td width="50%"><img src="assets/drift.ko.png" alt="그림 3 흔들림 뒤 밀림"><br><sub><b>그림 3</b> 흔들림 뒤(170~399프레임) 밀림: 전부 켜면 100프레임당 +0.01 px, KLT만 쓰면 +0.40 px예요.</sub></td>
 </tr><tr>
-<td><img src="assets/fps.png" alt="그림 4 1080p 속도"><br><sub><b>그림 4</b> 1920x1080 추적 속도(120프레임, 3번 중 최고). 재검출이 약 30%를 써요.</sub></td>
-<td><img src="assets/ablation.png" alt="그림 1 대표 그림"><br><sub><b>그림 1</b> 대표 그림을 다시 보여 줘요: 영상 10개 평균.</sub></td>
+<td><img src="assets/fps.ko.png" alt="그림 4 1080p 속도"><br><sub><b>그림 4</b> 1920x1080 추적 속도(120프레임, 3번 중 최고). 재검출이 약 30%를 써요.</sub></td>
+<td><img src="assets/ablation.ko.png" alt="그림 1 대표 그림"><br><sub><b>그림 1</b> 대표 그림을 다시 보여 줘요: 영상 10개 평균.</sub></td>
 </tr></table>
 
 숫자가 말해 주는 것을 꾸미지 않고 적으면 이래요.
